@@ -1,429 +1,236 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VIBEX | Music Experience</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+<title>VIBEX | Karuppu Music Experience</title>
 
-:root {
-  --bg:#090812;
-  --panel:#151322;
-  --panel2:#1d1930;
-  --purple:#a855f7;
-  --pink:#ec4899;
-  --text:#fff;
-  --muted:#9994aa;
-}
+<style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{
-  background:var(--bg);color:var(--text);
-  font-family:Inter,sans-serif;min-height:100vh;
-  overflow-x:hidden;
+ background:#090812;color:white;
+ font-family:Arial,sans-serif;
+ padding-bottom:110px;
 }
-body:before{
-  content:"";position:fixed;inset:0;z-index:-1;
-  background:radial-gradient(circle at 75% 5%,#50208044,transparent 35%),
-  radial-gradient(circle at 10% 80%,#9d286b22,transparent 35%);
+header{
+ padding:25px 6%;
+ background:#151322;
+ display:flex;justify-content:space-between;
+ align-items:center;flex-wrap:wrap;gap:15px;
 }
-button,input{font:inherit}
-button{cursor:pointer;border:0;color:inherit}
-.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh;padding-bottom:100px}
-.sidebar{
-  background:#100e1a;border-right:1px solid #ffffff0d;
-  padding:28px 18px;position:sticky;top:0;height:100vh;
-}
-.logo{font-size:27px;font-weight:800;letter-spacing:3px;margin-bottom:42px}
-.logo span{color:var(--purple)}
-.side-title{font-size:11px;color:var(--muted);margin:25px 12px 12px;letter-spacing:1.5px}
-.nav-btn{
-  width:100%;display:flex;align-items:center;gap:13px;
-  padding:13px;border-radius:12px;background:transparent;
-  color:var(--muted);text-align:left;margin:5px 0;transition:.25s;
-}
-.nav-btn:hover,.nav-btn.active{background:#a855f722;color:white}
-.nav-btn.active{box-shadow:inset 3px 0 var(--purple)}
-.main{padding:28px 4%;min-width:0}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px}
+.logo{font-size:28px;font-weight:900;letter-spacing:3px}
+.logo span{color:#a855f7}
 .search{
-  background:var(--panel);border:1px solid #ffffff12;
-  padding:13px 18px;border-radius:30px;width:min(380px,60%);
-  color:white;outline:none;
+ padding:12px 18px;border-radius:25px;
+ border:1px solid #a855f7;background:#211a32;
+ color:white;outline:none;
 }
-.search:focus{border-color:var(--purple)}
-.upload{
-  background:linear-gradient(110deg,var(--purple),var(--pink));
-  padding:12px 18px;border-radius:25px;font-weight:700;
-  box-shadow:0 5px 25px #a855f744;transition:.25s;
-}
-.upload:hover{transform:translateY(-3px);box-shadow:0 8px 30px #a855f777}
 .hero{
-  min-height:245px;border-radius:25px;padding:35px;
-  display:flex;align-items:center;justify-content:space-between;
-  background:linear-gradient(110deg,#30134c,#702a78,#24163d);
-  position:relative;overflow:hidden;margin-bottom:35px;
+ margin:25px 5%;padding:35px;
+ border-radius:22px;
+ background:linear-gradient(120deg,#351052,#9d286b,#24163d);
 }
-.hero:after{
-  content:"";position:absolute;width:250px;height:250px;
-  background:#e879f955;filter:blur(65px);right:10%;top:-70px;
-  animation:glow 4s infinite alternate;
+.hero small{letter-spacing:3px;color:#f2c9ff}
+.hero h1{font-size:42px;margin:15px 0}
+.hero p{color:#ead9f2;line-height:1.7}
+.section{margin:35px 5%}
+.section h2{margin-bottom:20px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(175px,1fr));
+ gap:18px;
 }
-@keyframes glow{to{transform:translate(-40px,35px);opacity:.5}}
-.hero-content{position:relative;z-index:1}
-.hero small{color:#e9c9ff;letter-spacing:3px;font-weight:700}
-.hero h1{font-size:clamp(30px,5vw,50px);margin:13px 0}
-.hero p{color:#e4d5ed;max-width:440px;line-height:1.6}
-.hero-art{font-size:100px;position:relative;z-index:1;animation:float 3s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-12px) rotate(5deg)}}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin:28px 0 17px}
-.section-head h2{font-size:21px}
-.section-head span{font-size:12px;color:var(--muted)}
-.categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
-.chip{padding:9px 17px;border-radius:22px;background:var(--panel);color:var(--muted);border:1px solid #ffffff10}
-.chip.active,.chip:hover{background:#a855f733;color:white;border-color:var(--purple)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:20px}
 .card{
-  background:linear-gradient(145deg,#1b172b,#11101b);
-  border:1px solid #ffffff0c;border-radius:17px;padding:13px;
-  transition:.3s;position:relative;overflow:hidden;
+ background:#191528;padding:14px;
+ border-radius:17px;
+ border:1px solid #ffffff15;
+ transition:.3s;
 }
-.card:before{
-  content:"";position:absolute;top:0;left:-130%;width:70%;height:100%;
-  background:linear-gradient(100deg,transparent,#ffffff12,transparent);
-  transform:skewX(-20deg);transition:.6s;
-}
-.card:hover:before{left:150%}
-.card:hover{transform:translateY(-7px);border-color:#a855f766;box-shadow:0 15px 35px #0008}
+.card:hover{transform:translateY(-5px);border-color:#a855f7}
 .cover{
-  aspect-ratio:1;border-radius:12px;display:grid;place-items:center;
-  font-size:53px;margin-bottom:13px;
-  background:linear-gradient(135deg,#4c1d95,#db2777);
-  overflow:hidden;
+ height:155px;border-radius:12px;
+ display:grid;place-items:center;
+ background:linear-gradient(135deg,#581c87,#db2777);
+ font-size:55px;margin-bottom:13px;
 }
-.cover img{width:100%;height:100%;object-fit:cover}
-.card h3{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card p{color:var(--muted);font-size:12px;margin-top:6px}
-.card-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
-.play-small{background:var(--purple);width:34px;height:34px;border-radius:50%;font-size:14px}
-.heart{background:transparent;color:#aaa;font-size:19px}
-.heart.liked{color:#ec4899}
-.empty{
-  grid-column:1/-1;text-align:center;padding:45px 15px;
-  border:1px dashed #ffffff30;border-radius:18px;color:var(--muted);
+.card h3{font-size:15px}
+.card p{font-size:12px;color:#aaa;margin:8px 0}
+.card button{
+ padding:9px 13px;border-radius:20px;
+ background:#a855f7;color:white;
+ margin-top:8px;
 }
-.empty b{display:block;color:white;margin-bottom:9px}
+button{cursor:pointer;border:0}
+.heart{background:transparent!important;font-size:20px}
 .player{
-  position:fixed;bottom:0;left:0;right:0;z-index:10;
-  background:#171322ed;backdrop-filter:blur(22px);
-  border-top:1px solid #ffffff16;padding:14px 3%;
-  display:grid;grid-template-columns:1fr 1.5fr 1fr;align-items:center;gap:20px;
+ position:fixed;bottom:0;left:0;right:0;
+ background:#171322f5;padding:17px;
+ border-top:1px solid #ffffff22;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:15px;
 }
-.now{display:flex;align-items:center;gap:12px;min-width:0}
-.now-cover{width:48px;height:48px;border-radius:9px;background:linear-gradient(135deg,#6d28d9,#db2777);display:grid;place-items:center;font-size:23px;flex-shrink:0}
-.now-info{min-width:0}
-.now-info b,.now-info small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.now-info small{color:var(--muted);font-size:11px;margin-top:5px}
-.controls{text-align:center}
-.control-buttons{display:flex;align-items:center;justify-content:center;gap:23px;margin-bottom:8px}
-.control-buttons button{background:transparent;color:#ddd;font-size:17px}
-.control-buttons .main-play{width:37px;height:37px;border-radius:50%;background:white;color:#171322;font-size:15px}
-.progress-row{display:flex;align-items:center;gap:10px;font-size:10px;color:var(--muted)}
-input[type=range]{accent-color:var(--purple);cursor:pointer}
-#progress{width:100%}
-.volume{text-align:right;display:flex;justify-content:flex-end;align-items:center;gap:10px}
-#volume{width:90px}
-.visualizer{height:30px;display:flex;align-items:center;gap:3px;margin-left:auto}
-.visualizer i{width:4px;border-radius:5px;background:#d879ff;height:8px}
-.visualizer.playing i{animation:wave .6s ease-in-out infinite alternate}
-.visualizer i:nth-child(2n){animation-delay:.2s}
-.visualizer i:nth-child(3n){animation-delay:.4s}
-@keyframes wave{to{height:27px}}
-#fileInput{display:none}
-.toast{
-  position:fixed;bottom:110px;left:50%;transform:translateX(-50%);
-  background:#302342;padding:12px 20px;border-radius:25px;
-  opacity:0;pointer-events:none;transition:.3s;z-index:20;
+.player button{
+ background:#a855f7;color:white;
+ padding:12px 17px;border-radius:25px;
 }
-.toast.show{opacity:1}
-@media(max-width:760px){
- .app{grid-template-columns:1fr}
- .sidebar{height:auto;position:relative;padding:14px;display:flex;align-items:center;justify-content:space-between}
- .logo{margin:0;font-size:21px}
- .side-links{display:flex;gap:5px}
- .nav-btn{width:auto;padding:10px;font-size:12px}
- .nav-btn span{display:none}
- .side-title{display:none}
- .main{padding:20px 5%}
- .hero{padding:25px;min-height:210px}
- .hero-art{font-size:65px}
- .player{grid-template-columns:1fr 1.2fr;padding:12px}
- .volume{display:none}
- .control-buttons{gap:15px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-}
-@media(max-width:400px){
- .now-cover{width:38px;height:38px}
- .now-info b{font-size:12px}
- .control-buttons{gap:10px}
- .hero-art{display:none}
+.now{min-width:0}
+.now small{display:block;color:#aaa;margin-top:5px}
+.empty{color:#aaa;padding:30px}
+@media(max-width:600px){
+ .hero h1{font-size:30px}
+ .player{padding:12px}
+ .player button{padding:10px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
 </head>
+
 <body>
 
-<div class="app">
-<aside class="sidebar">
-  <div class="logo">VI<span>B</span>EX.</div>
-  <div class="side-links">
-    <button class="nav-btn active" onclick="showSection('all',this)">⌂ <span>Home</span></button>
-    <button class="nav-btn" onclick="showSection('liked',this)">♡ <span>Favourites</span></button>
-    <button class="nav-btn" onclick="showSection('recent',this)">◷ <span>Recently Played</span></button>
-  </div>
-</aside>
+<header>
+ <div class="logo">VI<span>B</span>EX.</div>
+ <input class="search" id="search"
+ placeholder="Search songs..."
+ oninput="render()">
+</header>
 
-<main class="main">
-  <div class="topbar">
-    <input class="search" id="search" placeholder="⌕  Search songs or artists..." oninput="render()">
-    <button class="upload" onclick="document.getElementById('fileInput').click()">＋ Upload Music</button>
-    <input id="fileInput" type="file" accept="audio/*" multiple onchange="uploadFiles(event)">
-  </div>
+<section class="hero">
+ <small>VIBEX EXCLUSIVE SOUNDTRACK</small>
+ <h1>🔥 KARUPPU 🔥</h1>
+ <p>Feel every beat. Experience the power of Karuppu.</p>
+ <p>Vanakkam da mapla! 😎</p>
+</section>
 
-  <section class="hero">
-    <div class="hero-content">
-      <small>YOUR SOUND. YOUR WORLD.</small>
-      <h1>Feel every beat.</h1>
-      <p>Let the music melt you😏.</p>
-      <p>Vanakkam da mapla😁🤡</p>
-    </div>
-    <div class="hero-art">🎧</div>
-  </section>
+<section class="section">
+ <h2>🎵 Karuppu Movie Songs</h2>
+ <div class="grid" id="musicGrid"></div>
+</section>
 
-  <div class="section-head">
-    <h2 id="sectionTitle">Your Music</h2>
-    <span id="trackCount">0 tracks</span>
-  </div>
-
-  <div class="categories">
-    <button class="chip active" onclick="setCategory('All',this)">All</button>
-    <button class="chip" onclick="setCategory('Chill',this)">Chill</button>
-    <button class="chip" onclick="setCategory('Focus',this)">Focus</button>
-    <button class="chip" onclick="setCategory('Energy',this)">Energy</button>
-    <button class="chip" onclick="setCategory('Other',this)">Other</button>
-  </div>
-
-  <div class="grid" id="musicGrid"></div>
-</main>
-</div>
+<section class="section">
+ <h2>❤️ Your Favourites</h2>
+ <div class="grid" id="favourites"></div>
+</section>
 
 <footer class="player">
-  <div class="now">
-    <div class="now-cover" id="nowCover">♫</div>
-    <div class="now-info">
-      <b id="nowTitle">Choose a song</b>
-      <small id="nowArtist">Your music library</small>
-    </div>
-    <div class="visualizer" id="visualizer">
-      <i></i><i></i><i></i><i></i><i></i><i></i>
-    </div>
-  </div>
-
-  <div class="controls">
-    <div class="control-buttons">
-      <button onclick="previousSong()" title="Previous">◀|</button>
-      <button class="main-play" id="playBtn" onclick="togglePlay()">▶</button>
-      <button onclick="nextSong()" title="Next">|▶</button>
-    </div>
-    <div class="progress-row">
-      <span id="currentTime">0:00</span>
-      <input type="range" id="progress" min="0" max="100" value="0" oninput="seekSong(this.value)">
-      <span id="duration">0:00</span>
-    </div>
-  </div>
-
-  <div class="volume">
-    <span>🔊</span>
-    <input type="range" id="volume" min="0" max="1" step=".01" value=".8" oninput="audio.volume=this.value">
-  </div>
+ <div class="now">
+  <b id="nowTitle">Choose a song</b>
+  <small id="nowArtist">KARUPPU SOUNDTRACK</small>
+ </div>
+ <div>
+  <button onclick="previousSong()">◀</button>
+  <button onclick="togglePlay()" id="playBtn">▶</button>
+  <button onclick="nextSong()">▶|</button>
+ </div>
 </footer>
 
-<div class="toast" id="toast"></div>
 <audio id="audio"></audio>
 
 <script>
-const audio=document.getElementById('audio');
-let tracks=[];
-let currentIndex=-1;
-let category='All';
-let section='all';
+const songs=[
+ {title:"God Mode",artist:"Sai Abhyankkar"},
+ {title:"Verappa - Extended",artist:"Sai Abhyankkar"},
+ {title:"Naanga Naalu Peru",artist:"Sai Abhyankkar"},
+ {title:"Raathu Raasan",artist:"Sai Abhyankkar"},
+ {title:"Karuppa Kooda Va",artist:"Sai Abhyankkar"},
+ {title:"Athu Thalore",artist:"Sai Abhyankkar"},
+ {title:"Aathi Raasathi",artist:"Sai Abhyankkar"},
+ {title:"God Mode Begins",artist:"Sai Abhyankkar"},
+ {title:"Verappa",artist:"Sai Abhyankkar"}
+];
+
+let current=-1;
 let liked=new Set();
-let recent=[];
-let toastTimer;
-
-function showToast(message){
- const t=document.getElementById('toast');
- t.textContent=message;t.classList.add('show');
- clearTimeout(toastTimer);
- toastTimer=setTimeout(()=>t.classList.remove('show'),2200);
-}
-
-function formatTime(seconds){
- if(!Number.isFinite(seconds))return '0:00';
- return Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0');
-}
-
-function uploadFiles(event){
- const files=Array.from(event.target.files||[]);
- files.forEach(file=>{
-   if(!file.type.startsWith('audio/'))return;
-   tracks.push({
-     id:Date.now()+Math.random(),
-     title:file.name.replace(/\.[^/.]+$/,''),
-     artist:'Your Library',
-     category:'Other',
-     url:URL.createObjectURL(file),
-     fileName:file.name
-   });
- });
- event.target.value='';
- render();
- showToast(files.length+' file(s) added to your library');
-}
+const audio=document.getElementById("audio");
 
 function render(){
- const grid=document.getElementById('musicGrid');
- const query=document.getElementById('search').value.toLowerCase();
+ const query=document.getElementById("search").value.toLowerCase();
+ const grid=document.getElementById("musicGrid");
+ const fav=document.getElementById("favourites");
 
- let list=tracks.filter(t=>{
-   const matchesSearch=t.title.toLowerCase().includes(query)||
-   t.artist.toLowerCase().includes(query);
-   const matchesCategory=category==='All'||t.category===category;
-   const matchesSection=section==='liked'?liked.has(t.id):
-   section==='recent'?recent.includes(t.id):true;
-   return matchesSearch&&matchesCategory&&matchesSection;
+ grid.innerHTML="";
+ fav.innerHTML="";
+
+ songs.forEach((song,index)=>{
+  if(!song.title.toLowerCase().includes(query))return;
+
+  const card=document.createElement("div");
+  card.className="card";
+  card.innerHTML=`
+   <div class="cover">🎧</div>
+   <h3>${song.title}</h3>
+   <p>${song.artist}</p>
+   <button onclick="playSong(${index})">▶ Play</button>
+   <button class="heart" onclick="toggleLike(${index})">
+    ${liked.has(index)?"❤️":"♡"}
+   </button>
+   <button onclick="openYouTube(${index})">YouTube ↗</button>
+  `;
+  grid.appendChild(card);
+
+  if(liked.has(index)){
+   const copy=document.createElement("div");
+   copy.className="card";
+   copy.innerHTML=`
+    <div class="cover">❤️</div>
+    <h3>${song.title}</h3>
+    <p>${song.artist}</p>
+    <button onclick="playSong(${index})">▶ Play</button>
+   `;
+   fav.appendChild(copy);
+  }
  });
-
- document.getElementById('trackCount').textContent=list.length+' tracks';
- grid.innerHTML='';
-
- if(!list.length){
-   grid.innerHTML=`<div class="empty">
-    <b>No music found</b>
-    Upload your own audio files to start listening.
-    <br><br><button class="upload" onclick="document.getElementById('fileInput').click()">＋ Add Music</button>
-   </div>`;
-   return;
- }
-
- list.forEach(track=>{
-   const originalIndex=tracks.findIndex(t=>t.id===track.id);
-   const isLiked=liked.has(track.id);
-   const card=document.createElement('article');
-   card.className='card';
-   card.innerHTML=`
-     <div class="cover">${track.art||'♫'}</div>
-     <h3 title="${escapeHTML(track.title)}">${escapeHTML(track.title)}</h3>
-     <p>${escapeHTML(track.artist)}</p>
-     <div class="card-bottom">
-       <button class="heart ${isLiked?'liked':''}" onclick="toggleLike('${track.id}')">${isLiked?'♥':'♡'}</button>
-       <button class="play-small" onclick="playSong(${originalIndex})">▶</button>
-     </div>`;
-   grid.appendChild(card);
- });
-}
-
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,c=>({
- '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
- })[c]);
 }
 
 function playSong(index){
- if(index<0||index>=tracks.length)return;
- currentIndex=index;
- const track=tracks[index];
- audio.src=track.url;
- audio.play().then(()=>{
-   document.getElementById('playBtn').textContent='Ⅱ';
-   document.getElementById('visualizer').classList.add('playing');
- }).catch(()=>showToast('Unable to play this audio file'));
- document.getElementById('nowTitle').textContent=track.title;
- document.getElementById('nowArtist').textContent=track.artist;
- document.getElementById('nowCover').textContent=track.art||'♫';
- recent=[track.id,...recent.filter(id=>id!==track.id)].slice(0,20);
- render();
+ current=index;
+ const song=songs[index];
+ document.getElementById("nowTitle").textContent=song.title;
+ document.getElementById("nowArtist").textContent=song.artist;
+
+ // No copyrighted audio is bundled.
+ // Use the YouTube button to listen online.
+ openYouTube(index);
 }
 
-function togglePlay(){
- if(currentIndex===-1){
-   if(tracks.length)playSong(0);
-   else showToast('Upload a music file first');
-   return;
- }
- if(audio.paused){
-   audio.play();
-   document.getElementById('playBtn').textContent='Ⅱ';
-   document.getElementById('visualizer').classList.add('playing');
- }else{
-   audio.pause();
-   document.getElementById('playBtn').textContent='▶';
-   document.getElementById('visualizer').classList.remove('playing');
- }
+function openYouTube(index){
+ const song=songs[index];
+ const query=encodeURIComponent(
+  song.title+" Karuppu movie official song Sai Abhyankkar"
+ );
+ window.open(
+  "https://www.youtube.com/results?search_query="+query,
+  "_blank"
+ );
+}
+
+function toggleLike(index){
+ if(liked.has(index))liked.delete(index);
+ else liked.add(index);
+ render();
 }
 
 function nextSong(){
- if(!tracks.length)return;
- playSong((currentIndex+1)%tracks.length);
-}
-function previousSong(){
- if(!tracks.length)return;
- if(audio.currentTime>3){audio.currentTime=0;return}
- playSong((currentIndex-1+tracks.length)%tracks.length);
-}
-function toggleLike(id){
- const key=tracks.find(t=>String(t.id)===String(id))?.id;
- if(key===undefined)return;
- liked.has(key)?liked.delete(key):liked.add(key);
- render();
-}
-function seekSong(value){
- if(audio.duration)audio.currentTime=(value/100)*audio.duration;
-}
-function setCategory(value,button){
- category=value;
- document.querySelectorAll('.chip').forEach(b=>b.classList.remove('active'));
- button.classList.add('active');
- render();
-}
-function showSection(value,button){
- section=value;category='All';
- document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
- button.classList.add('active');
- document.querySelectorAll('.chip').forEach(b=>b.classList.remove('active'));
- document.querySelector('.chip').classList.add('active');
- document.getElementById('sectionTitle').textContent=
- value==='liked'?'Your Favourites':value==='recent'?'Recently Played':'Your Music';
- render();
+ if(current===-1)current=0;
+ else current=(current+1)%songs.length;
+ playSong(current);
 }
 
-audio.addEventListener('timeupdate',()=>{
- if(!audio.duration)return;
- document.getElementById('progress').value=(audio.currentTime/audio.duration)*100;
- document.getElementById('currentTime').textContent=formatTime(audio.currentTime);
- document.getElementById('duration').textContent=formatTime(audio.duration);
-});
-audio.addEventListener('ended',nextSong);
-audio.addEventListener('pause',()=>{
- document.getElementById('playBtn').textContent='▶';
- document.getElementById('visualizer').classList.remove('playing');
-});
-audio.addEventListener('play',()=>{
- document.getElementById('playBtn').textContent='Ⅱ';
- document.getElementById('visualizer').classList.add('playing');
-});
+function previousSong(){
+ if(current===-1)current=0;
+ else current=(current-1+songs.length)%songs.length;
+ playSong(current);
+}
+
+function togglePlay(){
+ if(current===-1){
+  playSong(0);
+  return;
+ }
+ openYouTube(current);
+}
 
 render();
 </script>
+
 </body>
 </html>
